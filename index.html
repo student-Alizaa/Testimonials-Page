@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intern Testimonials - What Our Interns Say</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1B3C53;
+            --secondary-color: #456882;
+            --accent-color: #D2C1B6;
+            --background-color: #f8f9fa;
+            --card-background: #ffffff;
+            --text-primary: #2c3e50;
+            --text-secondary: #6c757d;
+            --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 8px 25px rgba(0, 0, 0, 0.15);
+            --shadow-glow: 0 0 30px rgba(27, 60, 83, 0.3);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--background-color) 0%, #e8f4f8 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(27, 60, 83, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(69, 104, 130, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 80%, rgba(210, 193, 182, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 50%, #2d5a7b 100%);
+            color: white;
+            text-align: center;
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, rgba(255,255,255,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 90% 20%, rgba(255,255,255,0.06) 0%, transparent 50%);
+            animation: floatingBubbles 20s ease-in-out infinite;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%);
+            animation: wave 3s ease-in-out infinite;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: slideInFromLeft 1.2s var(--bounce) forwards;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, #ffffff, #e8f4f8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            font-weight: 300;
+            opacity: 0;
+            margin-bottom: 40px;
+            animation: slideInFromRight 1.2s var(--bounce) 0.3s forwards;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .header-decoration {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .decoration-1 {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .decoration-2 {
+            top: 20%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .decoration-3 {
+            bottom: 15%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        .testimonials-section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .testimonials-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(180deg, rgba(248,249,250,0) 0%, rgba(248,249,250,1) 100%);
+            z-index: 1;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1s ease 0.8s forwards;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+            border-radius: 2px;
+            animation: expandLine 1s ease 1.5s forwards;
+            transform-origin: center;
+            transform: translateX(-50%) scaleX(0);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .testimonial-card {
+            background: var(--card-background);
+            padding: 45px 35px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(60px) rotateX(10deg);
+            animation: cardSlideIn 0.8s var(--bounce) forwards;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .testimonial-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .testimonial-card:hover::before {
+            left: 100%;
+        }
+
+        .testimonial-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .testimonial-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-15px) rotateX(0deg);
+            box-shadow: var(--shadow-glow);
+            border-color: var(--accent-color);
+        }
+
+        .testimonial-card:nth-child(1) { animation-delay: 0.2s; }
+        .testimonial-card:nth-child(2) { animation-delay: 0.4s; }
+        .testimonial-card:nth-child(3) { animation-delay: 0.6s; }
+        .testimonial-card:nth-child(4) { animation-delay: 0.8s; }
+        .testimonial-card:nth-child(5) { animation-delay: 1.0s; }
+        .testimonial-card:nth-child(6) { animation-delay: 1.2s; }
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            animation: slideInLeft 0.6s ease 0.3s both;
+        }
+
+        .profile-picture {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 25px;
+            border: 4px solid var(--accent-color);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .profile-picture img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .profile-picture .initials {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .profile-picture::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(27, 60, 83, 0.1), rgba(69, 104, 130, 0.1));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover .profile-picture {
+            border-color: var(--secondary-color);
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 16px rgba(27, 60, 83, 0.3);
+        }
+
+        .testimonial-card:hover .profile-picture::before {
+            opacity: 1;
+        }
+
+        .profile-info {
+            animation: slideInRight 0.6s ease 0.4s both;
+        }
+
+        .profile-info h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover .profile-info h3 {
+            color: var(--secondary-color);
+            transform: translateX(5px);
+        }
+
+        .profile-info .role {
+            color: var(--secondary-color);
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover .profile-info .role {
+            color: var(--accent-color);
+            transform: translateX(5px);
+        }
+
+        .quote-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            opacity: 0.8;
+            transition: var(--transition);
+            animation: fadeInScale 0.6s ease 0.5s both;
+            text-align: center;
+        }
+
+        .testimonial-card:hover .quote-icon {
+            color: var(--secondary-color);
+            transform: rotate(15deg) scale(1.2);
+            animation: pulse 1s ease infinite;
+        }
+
+        .testimonial-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            font-style: italic;
+            position: relative;
+            animation: fadeInUp 0.6s ease 0.6s both;
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover .testimonial-text {
+            color: var(--text-primary);
+            transform: translateY(-2px);
+        }
+
+        .rating {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            animation: fadeInScale 0.6s ease 0.7s both;
+        }
+
+        .star {
+            color: #ffd700;
+            font-size: 1.4rem;
+            transition: var(--transition);
+            cursor: pointer;
+            filter: drop-shadow(0 2px 4px rgba(255, 215, 0, 0.3));
+        }
+
+        .testimonial-card:hover .star {
+            transform: scale(1.2) rotate(10deg);
+            filter: drop-shadow(0 4px 8px rgba(255, 215, 0, 0.5));
+        }
+
+        .star:nth-child(1) { animation-delay: 0.1s; }
+        .star:nth-child(2) { animation-delay: 0.2s; }
+        .star:nth-child(3) { animation-delay: 0.3s; }
+        .star:nth-child(4) { animation-delay: 0.4s; }
+        .star:nth-child(5) { animation-delay: 0.5s; }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.4rem;
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(27, 60, 83, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scroll-top::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .scroll-top:hover::before {
+            opacity: 1;
+        }
+
+        .scroll-top i {
+            position: relative;
+            z-index: 1;
+            transition: var(--transition);
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            visibility: visible;
+            animation: bounceIn 0.6s var(--bounce);
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 8px 25px rgba(27, 60, 83, 0.4);
+        }
+
+        .scroll-top:hover i {
+            animation: bounceArrow 0.6s ease infinite;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, white 0%, #f8f9fa 100%);
+            padding: 50px;
+            border-radius: 24px;
+            max-width: 700px;
+            width: 90%;
+            position: relative;
+            transform: scale(0.7) rotateX(15deg);
+            transition: transform 0.4s var(--bounce);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .modal.show .modal-content {
+            transform: scale(1) rotateX(0deg);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            background: none;
+            border: none;
+            font-size: 2.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .modal-close:hover {
+            background: rgba(27, 60, 83, 0.1);
+            color: var(--primary-color);
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        @media (max-width: 1024px) {
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+            
+            .header {
+                padding: 100px 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 80px 0;
+                clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+            }
+
+            .header h1 {
+                font-size: clamp(2rem, 6vw, 2.5rem);
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .testimonial-card {
+                padding: 35px 25px;
+                border-radius: 20px;
+            }
+
+            .profile-picture {
+                width: 70px;
+                height: 70px;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+
+            .testimonials-section {
+                padding: 80px 0;
+            }
+
+            .section-title {
+                margin-bottom: 60px;
+            }
+
+            .modal-content {
+                padding: 40px 30px;
+                margin: 20px;
+            }
+
+            .scroll-top {
+                width: 55px;
+                height: 55px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 70px 0;
+            }
+
+            .testimonials-section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                margin-bottom: 50px;
+            }
+
+            .testimonial-card {
+                padding: 30px 20px;
+                border-radius: 18px;
+            }
+
+            .profile-picture {
+                width: 60px;
+                height: 60px;
+                margin-right: 15px;
+            }
+
+            .profile-info h3 {
+                font-size: 1.2rem;
+            }
+
+            .testimonial-text {
+                font-size: 1rem;
+                line-height: 1.6;
+            }
+
+            .modal-content {
+                padding: 30px 20px;
+                border-radius: 20px;
+            }
+
+            .scroll-top {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 375px) {
+            .container {
+                padding: 0 12px;
+            }
+
+            .testimonials-grid {
+                gap: 20px;
+            }
+
+            .testimonial-card {
+                padding: 25px 15px;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInFromLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInFromRight {
+            from {
+                opacity: 0;
+                transform: translateX(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes cardSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(60px) rotateX(15deg) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0deg) scale(1);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes expandLine {
+            from {
+                transform: translateX(-50%) scaleX(0);
+            }
+            to {
+                transform: translateX(-50%) scaleX(1);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) translateY(20px);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05) translateY(-5px);
+            }
+            70% {
+                transform: scale(0.9) translateY(0);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes bounceArrow {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-8px);
+            }
+            60% {
+                transform: translateY(-4px);
+            }
+        }
+
+        @keyframes pulse {
+            0% { 
+                transform: scale(1); 
+                opacity: 1; 
+            }
+            50% { 
+                transform: scale(1.1); 
+                opacity: 0.8; 
+            }
+            100% { 
+                transform: scale(1); 
+                opacity: 1; 
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            33% {
+                transform: translateY(-20px) rotate(1deg);
+            }
+            66% {
+                transform: translateY(-10px) rotate(-1deg);
+            }
+        }
+
+        @keyframes floatingBubbles {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.7;
+            }
+            33% {
+                transform: translate(30px, -30px) scale(1.1);
+                opacity: 0.9;
+            }
+            66% {
+                transform: translate(-20px, 20px) scale(0.9);
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes wave {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .loaded .testimonial-card {
+            animation-play-state: running;
+        }
+
+        .testimonial-card:focus-within {
+            outline: 3px solid var(--accent-color);
+            outline-offset: 2px;
+        }
+
+        .scroll-top:focus,
+        .modal-close:focus {
+            outline: 3px solid var(--accent-color);
+            outline-offset: 2px;
+        }
+
+        @media (prefers-contrast: high) {
+            :root {
+                --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.3);
+                --shadow-medium: 0 8px 25px rgba(0, 0, 0, 0.4);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-decoration decoration-1"></div>
+        <div class="header-decoration decoration-2"></div>
+        <div class="header-decoration decoration-3"></div>
+        <div class="container">
+            <div class="header-content">
+                <h1>What Our Interns Say</h1>
+                <p>Real feedback from real experiences</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Success Stories</h2>
+            </div>
+
+            <div class="testimonials-grid">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card" data-full-text="This internship completely transformed my understanding of web development. The mentorship was exceptional, and I gained hands-on experience with real-world projects that prepared me for my career. The team was supportive, and I learned more in 3 months than I did in my entire academic program.">
+                    <div class="profile-section">
+                        <div class="profile-picture">
+                            <div class="initials">SJ</div>
+                        </div>
+                        <div class="profile-info">
+                            <h3>Sarah Johnson</h3>
+                            <p class="role">Web Development Intern</p>
+                        </div>
+                    </div>
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p class="testimonial-text">"This internship completely transformed my understanding of web development. The mentorship was exceptional, and I gained hands-on experience..."</p>
+                    <div class="rating">
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card" data-full-text="Working as a UI/UX intern here was an incredible journey. I learned to think from the user's perspective and create intuitive designs. The feedback culture was amazing, and every project pushed me to improve my skills. I'm now confident in my design abilities and ready to take on challenges in my career.">
+                    <div class="profile-section">
+                        <div class="profile-picture">
+                            <div class="initials">MC</div>
+                        </div>
+                        <div class="profile-info">
+                            <h3>Michael Chen</h3>
+                            <p class="role">UI/UX Design Intern</p>
+                        </div>
+                    </div>
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p class="testimonial-text">"Working as a UI/UX intern here was an incredible journey. I learned to think from the user's perspective and create intuitive designs..."</p>
+                    <div class="rating">
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card" data-full-text="The data science internship exceeded all my expectations. I worked on machine learning projects that are being used in production. The team treated me as a valuable contributor, not just an intern. I gained expertise in Python, SQL, and data visualization tools that directly landed me a full-time position.">
+                    <div class="profile-section">
+                        <div class="profile-picture">
+                            <div class="initials">ER</div>
+                        </div>
+                        <div class="profile-info">
+                            <h3>Emily Rodriguez</h3>
+                            <p class="role">Data Science Intern</p>
+                        </div>
+                    </div>
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p class="testimonial-text">"The data science internship exceeded all my expectations. I worked on machine learning projects that are being used in production..."</p>
+                    <div class="rating">
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="far fa-star star"></i>
+                    </div>
+                </div>
+
+                <!-- Testimonial 4 -->
+                <div class="testimonial-card" data-full-text="As a mobile development intern, I got to work on iOS and Android applications that thousands of users interact with daily. The code review process taught me best practices, and the agile development environment prepared me for the real world. The mentorship was outstanding, and I felt supported throughout my journey.">
+                    <div class="profile-section">
+                        <div class="profile-picture">
+                            <div class="initials">DK</div>
+                        </div>
+                        <div class="profile-info">
+                            <h3>David Kim</h3>
+                            <p class="role">Mobile Development Intern</p>
+                        </div>
+                    </div>
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p class="testimonial-text">"As a mobile development intern, I got to work on iOS and Android applications that thousands of users interact with daily..."</p>
+                    <div class="rating">
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                    </div>
+                </div>
+
+                <!-- Testimonial 5 -->
+                <div class="testimonial-card" data-full-text="The marketing internship gave me exposure to digital marketing strategies, content creation, and analytics. I learned how to create campaigns that actually convert and measure their effectiveness. The team was collaborative, and I felt like my ideas were valued. This experience directly led to my current role as a marketing coordinator.">
+                    <div class="profile-section">
+                        <div class="profile-picture">
+                            <div class="initials">LW</div>
+                        </div>
+                        <div class="profile-info">
+                            <h3>Lisa Wang</h3>
+                            <p class="role">Digital Marketing Intern</p>
+                        </div>
+                    </div>
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p class="testimonial-text">"The marketing internship gave me exposure to digital marketing strategies, content creation, and analytics. I learned how to create campaigns..."</p>
+                    <div class="rating">
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="far fa-star star"></i>
+                    </div>
+                </div>
+
+                <!-- Testimonial 6 -->
+                <div class="testimonial-card" data-full-text="My software engineering internship was a perfect blend of learning and contributing. I worked on backend services, learned about system design, and contributed to features used by millions of users. The code quality standards and engineering practices I learned here have made me a better developer. The team culture was inclusive and supportive.">
+                    <div class="profile-section">
+                        <div class="profile-picture">
+                            <div class="initials">AT</div>
+                        </div>
+                        <div class="profile-info">
+                            <h3>Alex Thompson</h3>
+                            <p class="role">Software Engineering Intern</p>
+                        </div>
+                    </div>
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p class="testimonial-text">"My software engineering internship was a perfect blend of learning and contributing. I worked on backend services and learned about system design..."</p>
+                    <div class="rating">
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div class="modal" id="testimonialModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Enhanced scroll to top functionality with smooth animation
+        const scrollTopBtn = document.getElementById('scrollTop');
+        let scrollTimeout;
+        
+        function updateScrollButton() {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(updateScrollButton, 10);
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            const scrollStep = -window.scrollY / (500 / 15);
+            const scrollInterval = setInterval(() => {
+                if (window.scrollY !== 0) {
+                    window.scrollBy(0, scrollStep);
+                } else {
+                    clearInterval(scrollInterval);
+                }
+            }, 15);
+        });
+
+        // Enhanced modal functionality with improved animations
+        const modal = document.getElementById('testimonialModal');
+        const modalBody = document.getElementById('modalBody');
+        const modalClose = document.getElementById('modalClose');
+        const testimonialCards = document.querySelectorAll('.testimonial-card');
+
+        testimonialCards.forEach(card => {
+            card.setAttribute('tabindex', '0');
+            card.setAttribute('role', 'button');
+            card.setAttribute('aria-label', 'Click to read full testimonial');
+            
+            const handleCardInteraction = () => {
+                const fullText = card.getAttribute('data-full-text');
+                const profileSection = card.querySelector('.profile-section').cloneNode(true);
+                const rating = card.querySelector('.rating').cloneNode(true);
+                
+                modalBody.innerHTML = '';
+                modalBody.appendChild(profileSection);
+                modalBody.innerHTML += `
+                    <div class="quote-icon" style="text-align: center; margin: 25px 0; font-size: 3rem; color: var(--accent-color);">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p style="font-size: 1.2rem; line-height: 1.8; color: var(--text-secondary); margin-bottom: 30px; font-style: italic; text-align: center;">
+                        "${fullText}"
+                    </p>
+                `;
+                modalBody.appendChild(rating);
+                
+                modal.classList.add('show');
+                document.body.style.overflow = 'hidden';
+                modalClose.focus();
+            };
+
+            card.addEventListener('click', handleCardInteraction);
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleCardInteraction();
+                }
+            });
+        });
+
+        modalClose.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        function closeModal() {
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('show')) {
+                closeModal();
+            }
+        });
+
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = `${index * 0.1}s`;
+                    entry.target.style.animationPlayState = 'running';
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.testimonial-card, .section-title').forEach(el => {
+            observer.observe(el);
+        });
+
+        let ticking = false;
+        
+        function updateParallax() {
+            const scrolled = window.pageYOffset;
+            const header = document.querySelector('.header');
+            const decorations = document.querySelectorAll('.header-decoration');
+            
+            if (header) {
+                header.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+            
+            decorations.forEach((decoration, index) => {
+                const speed = 0.2 + (index * 0.1);
+                decoration.style.transform = `translateY(${scrolled * speed}px) rotate(${scrolled * 0.05}deg)`;
+            });
+            
+            ticking = false;
+        }
+
+        function requestParallaxUpdate() {
+            if (!ticking) {
+                requestAnimationFrame(updateParallax);
+                ticking = true;
+            }
+        }
+
+        window.addEventListener('scroll', requestParallaxUpdate);
+
+        window.addEventListener('load', () => {
+            document.body.classList.add('loaded');
+            
+            const cards = document.querySelectorAll('.testimonial-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.animationDelay = '0s';
+                    card.style.animationPlayState = 'running';
+                }, index * 150);
+            });
+        });
+
+        testimonialCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-15px)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                updateScrollButton();
+            }, 250);
+        });
+
+        document.documentElement.style.scrollBehavior = 'smooth';
+
+        
+        const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (mediaQuery.matches) {
+            document.documentElement.style.scrollBehavior = 'auto';
+        }
+    </script>
+</body>
+</html>
